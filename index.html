@@ -12,5 +12,22 @@
 <body>
   <div id="app"><noscript>このゲームには JavaScript が必要です。</noscript></div>
   <script type="module" src="src/ui/app.js"></script>
+<script>
+(function(){try{
+var GAME_ID='mathjong';
+if(/[?&]nocount=1/.test(location.search)){try{localStorage.setItem('np_nocount','1');}catch(e){}}
+try{if(localStorage.getItem('np_nocount')==='1')return;}catch(e){}
+var page='game:'+GAME_ID;
+var d=new Date();
+var day=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+var key='np_seen_'+page+'_'+day;var first='1';
+try{if(localStorage.getItem(key)){first='0';}else{localStorage.setItem(key,'1');}}catch(e){}
+var img=new Image();
+img.src='https://script.google.com/macros/s/AKfycbxND2gu0wemH-EWBlLZJOPm-rUgLVVdUlm_H582wH0aKxeCLADhoU25P5o1ZpjTP294TA/exec'
++'?page='+encodeURIComponent(page)
++'&title='+encodeURIComponent(document.title)
++'&u='+first;
+}catch(e){}})();
+</script>
 </body>
 </html>
